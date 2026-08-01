@@ -57,7 +57,7 @@ io.on('connection', (socket) => {
   socket.on('update_location', (data) => {
     const { riderId, latitude, longitude, orderId } = data;
     console.log(`Rider ${riderId} location update: [${latitude}, ${longitude}] for order ${orderId}`);
-    
+
     // Broadcast location to the specific order tracking room
     if (orderId) {
       io.to(`order_${orderId}`).emit('rider_location_changed', {
@@ -114,14 +114,11 @@ app.use('/api/prescriptions', prescriptionRoutes);
 app.use('/api/riders', riderRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use(express.static('public'));
 
-// Base Route
+// Base Route - Redirects to Download Page
 app.get('/', (req, res) => {
-  res.json({
-    status: 'success',
-    message: 'Kalahandi Express API is running smoothly',
-    version: '1.0.0'
-  });
+  res.sendFile(path.join(__dirname, 'public', 'download.html'));
 });
 
 // Global Error Handler

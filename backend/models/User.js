@@ -88,27 +88,3 @@ UserSchema.pre('save', function (next) {
 
 const User = mongoose.model('User', UserSchema);
 export default User;
-gopal @gopal: ~/Documents/mo - dokan$ cd backend
-gopal @gopal: ~/Documents/mo - dokan / backend$ cd mobile_app
-bash: cd: mobile_app: No such file or directory
-gopal @gopal: ~/Documents/mo - dokan / backend$ cd..
-  gopal@gopal: ~/Documents/mo - dokan$ cd mobile_app /
-    gopal@gopal: ~/Documents/mo - dokan / mobile_app$ npm run dev
-npm error code ENOENT
-npm error syscall open
-npm error path / home / gopal / Documents / mo - dokan / mobile_app / package.json
-npm error errno - 2
-npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/home/gopal/Documents/mo-dokan/mobile_app/package.json'
-npm error enoent This is related to npm not being able to find a file.
-npm error enoent
-npm error A complete log of this run can be found in: /home/gopal /.npm / _logs / 2026-07 - 31T14_46_01_717Z - debug - 0.log
-gopal @gopal: ~/Documents/mo - dokan / mobile_app$ npm run dev
-npm error code ENOENT
-npm error syscall open
-npm error path / home / gopal / Documents / mo - dokan / mobile_app / package.json
-npm error errno - 2
-npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/home/gopal/Documents/mo-dokan/mobile_app/package.json'
-npm error enoent This is related to npm not being able to find a file.
-npm error enoent
-npm error A complete log of this run can be found in: /home/gopal /.npm / _logs / 2026-07 - 31T14_47_57_823Z - debug - 0.log
-gopal @gopal: ~/Documents/mo - dokan / mobile_app$ 
