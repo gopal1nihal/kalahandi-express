@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../services/api_service.dart';
 import 'customer_home.dart';
 import 'rider_dashboard.dart';
+import 'register_screen.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -177,6 +178,19 @@ class _AuthScreenState extends State<AuthScreen> {
                                 child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                               )
                             : Text(_isOtpMode ? 'Verify & Login' : 'Login'),
+                      ),
+                      // Register / Sign Up button
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const RegisterScreen()),
+                          );
+                        },
+                        child: Text(
+                          "Don't have an account? Register / Sign Up",
+                          style: TextStyle(color: theme.colorScheme.secondary),
+                        ),
                       ),
                     ],
                   ),

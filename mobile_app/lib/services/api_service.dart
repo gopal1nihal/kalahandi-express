@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/product.dart';
 
 class ApiService extends ChangeNotifier {
-  final String baseUrl = 'https://mo-dokan-backend.onrender.com/api'; // Or 10.0.2.2 for android emulator
+  final String baseUrl = 'https://kalahandi-express.onrender.com/api'; // Updated to Render backend URL
   String? _token;
   String? _role;
 
@@ -18,7 +18,37 @@ class ApiService extends ChangeNotifier {
   String? get token => _token;
   String? get role => _role;
 
-  Future<bool> login(String phone, String password) async {
+
+  Future<bool> register({required String phone, required String password, required String name, String? email, String role = 'customer'}) async {
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/auth/register'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'phone': phone,
+          'password': password,
+          'name': name,
+          if (email != null) 'email': email,
+          'role': role,
+        }),
+      );
+      final data = jsonDecode(response.body);
+      if (response.statusCode == 201 && data['status'] == 'success') {
+        // Save token and role
+        _token = data['data']['token'];
+        _role = data['data']['role'];
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('token', _token!);
+        await prefs.setString('role', _role!);
+        notifyListeners();
+        return true;
+      }
+      return false;
+    } catch (e) {
+      return false;
+    }
+  }
+
     try {
       final response = await http.post(
         Uri.parse('$baseUrl/auth/login'),
