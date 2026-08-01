@@ -1,73 +1,25 @@
 import mongoose from 'mongoose';
 
 const StoreSchema = new mongoose.Schema({
-  owner: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
-    required: true
-  },
-  name: {
-    type: String,
-    required: true,
-    trim: true
-  },
-  type: {
-    type: String,
-    enum: ['grocery', 'restaurant', 'pharmacy'],
-    required: true
-  },
-  image: {
-    type: String,
-    default: ''
-  },
-  address: {
-    type: String,
-    required: true
-  },
+  owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  name: { type: String, required: true, trim: true },
+  type: { type: String, enum: ['food', 'grocery', 'pharmacy'], required: true },
+  address: { type: String, required: true },
   location: {
-    type: {
-      type: String,
-      enum: ['Point'],
-      default: 'Point'
-    },
-    coordinates: {
-      type: [Number], // [longitude, latitude]
-      required: true
-    }
+    type: { type: String, enum: ['Point'], default: 'Point' },
+    coordinates: { type: [Number], required: true } // [longitude, latitude]
   },
-  deliveryTimeEstimation: {
-    type: String, // e.g. '20-30 mins'
-    default: '30 mins'
+  isApproved: { type: Boolean, default: false },
+  bankDetails: {
+    accountNumber: { type: String },
+    ifsc: { type: String },
+    upiId: { type: String }
   },
-  commissionPercentage: {
-    type: Number,
-    default: 10 // 10% default
-  },
-  minOrderSettings: {
-    type: Number,
-    default: 0
-  },
-  rating: {
-    type: Number,
-    default: 4.5
-  },
-  reviewCount: {
-    type: Number,
-    default: 0
-  },
-  isApproved: {
-    type: Boolean,
-    default: false
-  },
-  isOpen: {
-    type: Boolean,
-    default: true
-  }
-}, {
-  timestamps: true
+  razorpayAccountId: { type: String },
+  commissionRate: { type: Number, default: 0 },
+  createdAt: { type: Date, default: Date.now }
 });
 
-// Index location for geospatial queries
 StoreSchema.index({ location: '2dsphere' });
 
 const Store = mongoose.model('Store', StoreSchema);
